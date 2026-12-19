@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campeonato de Truco</title>
+<style>
+:root{--felt:#0f3d2e;--felt2:#082219;--gold:#f2c14e;--paper:#fffaf0;--ink:#1c1c1c;--red:#c0392b;--mut:#9fc3b3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;min-height:100vh;
+ background:radial-gradient(ellipse at top,var(--felt) 0%,var(--felt2) 80%) fixed;padding-bottom:60px}
+header{text-align:center;padding:28px 16px 10px}
+header h1{margin:0;font-size:clamp(26px,6vw,42px);letter-spacing:.5px;color:var(--gold);text-shadow:0 2px 0 #0006}
+header .suits{letter-spacing:10px;font-size:20px;opacity:.85;margin-top:4px}
+header .suits .r{color:#ff6b5b}
+main{max-width:960px;margin:0 auto;padding:0 14px}
+h2{font-size:20px;margin:26px 0 12px;color:var(--gold)}
+h2 small{color:var(--mut);font-weight:400;font-size:14px;margin-left:6px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;background:#ffffff1a;color:#fff;transition:.15s}
+.btn:hover:not(:disabled){background:#ffffff33}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.gold{background:var(--gold);color:#241a00;font-size:18px;padding:16px 26px;box-shadow:0 6px 0 #a67f1c,0 10px 20px #0006}
+.btn.gold:hover:not(:disabled){background:#ffd36b}
+.btn.gold:active{transform:translateY(4px);box-shadow:0 2px 0 #a67f1c}
+.center{text-align:center;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.chip{background:#ffffff14;border-radius:10px;padding:9px 12px;font-size:15px}
+.chip b{color:var(--gold);font-size:12px;display:block;letter-spacing:.5px;text-transform:uppercase}
+.chip.out{opacity:.45;text-decoration:line-through}
+.match{background:var(--paper);color:var(--ink);border-radius:16px;padding:12px;box-shadow:0 8px 20px #0007;position:relative}
+.match.anim,.bye.anim{animation:pop .5s both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+.mhead{font-size:12px;font-weight:700;color:#777;letter-spacing:1px;text-transform:uppercase;margin:0 0 8px 4px}
+.team{width:100%;text-align:left;font:inherit;display:flex;align-items:center;gap:10px;border:2px solid #d9d2c0;background:#fff;
+ color:var(--ink);border-radius:12px;padding:12px;cursor:pointer;transition:.15s;min-height:62px}
+.team:hover:not(:disabled){border-color:var(--gold);transform:scale(1.015)}
+.team .tn{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;display:block;letter-spacing:.5px}
+.team .nm{font-size:18px;font-weight:800;line-height:1.15}
+.team .bd{margin-left:auto;font-size:26px;display:none}
+.team.win{background:#d8f5df;border-color:#1f9d4a}
+.team.win .bd{display:block}
+.team.lose{opacity:.4;text-decoration:line-through;background:#eee}
+.team:disabled{cursor:default}
+.vs{text-align:center;font-weight:900;color:var(--red);margin:5px 0;font-size:13px;letter-spacing:2px}
+.bye{background:#ffffff14;border:2px dashed #ffffff55;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center}
+.bye .mhead{color:var(--gold)}
+.bye .nm{font-size:18px;font-weight:800}
+.bye small{color:var(--mut);display:block;margin-top:4px}
+.bar{height:10px;background:#0006;border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.hint{color:var(--mut);font-size:14px;text-align:center}
+.champ{text-align:center;background:linear-gradient(160deg,#ffe59a,
